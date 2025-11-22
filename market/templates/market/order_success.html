@@ -1,0 +1,11 @@
+{% extends 'market/base.html' %}
+
+{% block content %}
+<div class="alert alert-success">
+    <h2>Order Placed Successfully!</h2>
+    <p>Your order for {{ order.quantity }} x {{ order.listing }} has been routed to Fishy.</p>
+    <p>Please use the following Farmer Code for payment:</p>
+    <h3 class="display-4">{{ farmer_code }}</h3>
+</div>
+<a href="{% url 'index' %}" class="btn btn-primary">Back to Home</a>
+{% endblock %}
