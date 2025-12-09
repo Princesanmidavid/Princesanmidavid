@@ -15,6 +15,13 @@ class Farmer(models.Model):
     registration_certificate = models.ImageField(upload_to='kyc/certificates/')
     farm_picture = models.ImageField(upload_to='kyc/farm_pictures/')
 
+    # Bank Details
+    bank_name = models.CharField(max_length=100, default="")
+    account_number = models.CharField(max_length=20, default="")
+
+    # Approval Status
+    is_approved = models.BooleanField(default=False)
+
     special_code = models.CharField(max_length=50, unique=True, blank=True)
 
     def save(self, *args, **kwargs):

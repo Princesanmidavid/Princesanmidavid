@@ -11,8 +11,9 @@ class FarmerSignUpForm(forms.ModelForm):
         model = Farmer
         fields = [
             'business_name', 'business_address', 'business_location',
-            'business_phone', 'business_email', 'id_card',
-            'registration_certificate', 'farm_picture'
+            'business_phone', 'business_email', 'bank_name',
+            'account_number', 'id_card', 'registration_certificate',
+            'farm_picture'
         ]
 
     def clean(self):

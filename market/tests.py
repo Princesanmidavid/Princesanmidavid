@@ -19,6 +19,9 @@ class MarketTestCase(TestCase):
             business_location='Farmville',
             business_phone='1234567890',
             business_email='farm@business.com',
+            bank_name='Test Bank',
+            account_number='123456789',
+            is_approved=True, # Auto-approve for base tests
             id_card=self.dummy_image,
             registration_certificate=self.dummy_image,
             farm_picture=self.dummy_image
@@ -100,3 +103,26 @@ class MarketTestCase(TestCase):
         # Should NOT show customer phone or email
         self.assertNotContains(response, self.customer.phone)
         self.assertNotContains(response, self.customer_user.email)
+
+    def test_unapproved_farmer_login(self):
+        # Create unapproved farmer
+        user = User.objects.create_user(username='new_farmer', password='password')
+        Farmer.objects.create(
+            user=user,
+            business_name='New Farm',
+            business_email='new@farm.com',
+            id_card=self.dummy_image,
+            registration_certificate=self.dummy_image,
+            farm_picture=self.dummy_image,
+            bank_name='Bank',
+            account_number='000',
+            is_approved=False
+        )
+
+        self.client.login(username='new_farmer', password='password')
+        response = self.client.post('/login/', {'username': 'new_farmer', 'password': 'password'})
+        self.assertContains(response, 'Your account is pending approval')
+
+        # Verify dashboard access denied (redirect to index)
+        response = self.client.get('/dashboard/')
+        self.assertEqual(response.status_code, 302)

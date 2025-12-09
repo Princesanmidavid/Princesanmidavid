@@ -20,8 +20,8 @@ def register_farmer(request):
             farmer = form.save(commit=False)
             farmer.user = user
             farmer.save()
-            login(request, user)
-            return redirect('farmer_dashboard')
+            # Do not login immediately. Redirect to pending approval page.
+            return render(request, 'market/pending_approval.html')
     else:
         form = FarmerSignUpForm()
     return render(request, 'market/register_farmer.html', {'form': form})
@@ -51,10 +51,13 @@ def login_view(request):
             password = form.cleaned_data.get('password')
             user = authenticate(username=username, password=password)
             if user is not None:
-                login(request, user)
                 if hasattr(user, 'farmer_profile'):
+                    if not user.farmer_profile.is_approved:
+                        return render(request, 'market/login.html', {'form': form, 'error': 'Your account is pending approval.'})
+                    login(request, user)
                     return redirect('farmer_dashboard')
                 else:
+                    login(request, user)
                     return redirect('index')
     else:
         form = AuthenticationForm()
@@ -70,6 +73,9 @@ def farmer_dashboard(request):
         return redirect('index')
 
     farmer = request.user.farmer_profile
+    if not farmer.is_approved:
+        return redirect('index') # Should have been caught at login, but just in case
+
     listings = Listing.objects.filter(farmer=farmer)
     # Get orders for this farmer's listings
     # We need to be careful not to show customer contact info here
