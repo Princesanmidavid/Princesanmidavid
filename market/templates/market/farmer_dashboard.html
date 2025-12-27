@@ -1,0 +1,57 @@
+{% extends 'market/base.html' %}
+
+{% block content %}
+<h2>Farmer Dashboard</h2>
+<p>Welcome, {{ farmer.business_name }}</p>
+<p>Special Code: <strong>{{ farmer.special_code }}</strong></p>
+
+<div class="mb-3">
+    <a href="{% url 'add_listing' %}" class="btn btn-success">Add New Listing</a>
+</div>
+
+<h3>My Listings</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Fish Type</th>
+            <th>State</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for listing in listings %}
+        <tr>
+            <td>{{ listing.get_fish_type_display }}</td>
+            <td>{{ listing.get_state_display }}</td>
+            <td>{{ listing.price }}</td>
+            <td><a href="{% url 'listing_detail' listing.pk %}">View</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Recent Orders</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Listing</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.listing }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

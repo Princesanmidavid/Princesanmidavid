@@ -1,0 +1,43 @@
+{% extends 'market/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="p-5 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Welcome to Fishy</h1>
+                <p class="col-md-8 fs-4">The best marketplace for fresh and dry fish.</p>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'register_customer' %}" class="btn btn-primary btn-lg">Start Shopping</a>
+                    <a href="{% url 'register_farmer' %}" class="btn btn-outline-secondary btn-lg">Sell Fish</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Available Fish</h3>
+<div class="row">
+    {% for listing in listings %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {% if listing.image %}
+                <img src="{{ listing.image.url }}" class="card-img-top" alt="{{ listing.fish_type }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-secondary text-white d-flex justify-content-center align-items-center" style="height: 200px;">
+                    No Image
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ listing.get_state_display }} {{ listing.get_fish_type_display }}</h5>
+                <p class="card-text">${{ listing.price }}</p>
+                <p class="card-text"><small class="text-muted">Sold by {{ listing.farmer.business_name }}</small></p>
+                <a href="{% url 'listing_detail' listing.pk %}" class="btn btn-sm btn-primary">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No listings available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

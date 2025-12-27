@@ -1,0 +1,20 @@
+{% extends 'market/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">{{ listing.get_state_display }} {{ listing.get_fish_type_display }}</h2>
+        <p class="card-text"><strong>Price:</strong> ${{ listing.price }}</p>
+        <p class="card-text"><strong>Farmer:</strong> {{ listing.farmer.business_name }}</p>
+        <p class="card-text"><strong>Location:</strong> {{ listing.farmer.business_location }}</p>
+        {% if listing.image %}
+            <img src="{{ listing.image.url }}" class="img-fluid mb-3" style="max-width: 400px;">
+        {% endif %}
+        <p>{{ listing.description }}</p>
+
+        {% if user.customer_profile %}
+            <a href="{% url 'place_order' listing.pk %}" class="btn btn-primary">Place Order</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

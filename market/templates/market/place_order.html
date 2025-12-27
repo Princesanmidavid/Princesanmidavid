@@ -1,0 +1,13 @@
+{% extends 'market/base.html' %}
+
+{% block content %}
+<h2>Place Order</h2>
+<p>You are ordering: {{ listing.get_state_display }} {{ listing.get_fish_type_display }}</p>
+<p>Price: ${{ listing.price }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Confirm Order</button>
+</form>
+{% endblock %}
